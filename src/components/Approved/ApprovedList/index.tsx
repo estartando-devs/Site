@@ -5,12 +5,9 @@ import { coursesData } from './mock';
 export const ApprovedList = () => (
   <section
     id="Resultado"
-    className="w-full max-w-desktop_fullhd mx-auto px-8 md:px-0 py-8 flex flex-col gap-8"
+    className="w-full max-w-6xl mx-auto px-6 py-8 flex flex-col gap-8"
   >
-    <Typography
-      variant="h2"
-      className="text-center underline underline-offset-8 mb-8"
-    >
+    <Typography variant="h2" className="text-center text-foreground mb-8">
       Lista de Aprovados
     </Typography>
 

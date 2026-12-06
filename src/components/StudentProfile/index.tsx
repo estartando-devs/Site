@@ -34,10 +34,11 @@ const profileRequirements = [
 ];
 
 export const StudentProfile = ({ title }: studentSectionProfile) => (
-  <section className="relative w-full py-32 bg-[#0f1110] overflow-hidden">
+  <section className="relative w-full py-24 md:py-32 bg-surface-deep overflow-hidden">
     {/* Background Image Layer */}
     <div className="absolute inset-0 z-0 opacity-20 grayscale pointer-events-none">
-      <div className="absolute inset-0 bg-gradient-to-r from-surface-dark via-surface-dark/80 to-transparent z-10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-surface-deep via-surface-deep/80 to-transparent z-10" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/perfil-aluno-bg.webp"
         alt=""
@@ -45,31 +46,32 @@ export const StudentProfile = ({ title }: studentSectionProfile) => (
       />
     </div>
 
-    <div className="relative z-10 max-w-desktop_fullhd mx-auto px-8 md:px-30">
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-16 lg:gap-24">
+    <div className="relative z-10 max-w-6xl mx-auto px-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-16 lg:gap-20">
         {/* Left Column: Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="flex flex-col justify-center"
         >
-          <div className="text-[10px] font-black uppercase tracking-[0.4em] text-brand-purple mb-4">
-            Público Alvo
-          </div>
+          <div className="eyebrow text-brand-purple-ink mb-4">Público Alvo</div>
           <Typography
             variant="h2"
-            className="text-[40px] md:text-[60px] font-black text-white leading-tight italic [&>strong]:text-brand-teal [&>strong]:not-italic [&>br]:hidden md:[&>br]:block"
+            className="text-foreground [&>strong]:text-brand-ink [&>br]:hidden md:[&>br]:block"
             dangerouslySetInnerHTML={{ __html: title }}
           />
           <div className="mt-10 p-6 rounded-2xl bg-brand-purple/5 border border-brand-purple/10 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-brand-purple/20 flex items-center justify-center shrink-0">
-              <ChevronRight className="text-brand-purple w-6 h-6" />
+            <div className="size-12 rounded-full bg-brand-purple/20 flex items-center justify-center shrink-0">
+              <ChevronRight
+                className="text-brand-purple-ink size-6"
+                aria-hidden="true"
+              />
             </div>
-            <p className="text-white/60 font-medium italic">
+            <p className="text-muted-foreground font-medium italic">
               Buscamos talentos escondidos pela falta de oportunidade. Nosso
               processo é focado no{' '}
-              <span className="text-brand-purple font-bold">
+              <span className="text-brand-purple-ink font-bold">
                 potencial humano
               </span>
               .
@@ -82,29 +84,29 @@ export const StudentProfile = ({ title }: studentSectionProfile) => (
           {profileRequirements.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className={`p-8 rounded-[32px] border transition-all duration-500 hover:scale-[1.03] shadow-2xl flex flex-col gap-6 ${
+              transition={{ delay: idx * 0.08 }}
+              className={`p-8 rounded-3xl border transition-colors duration-300 shadow-card flex flex-col gap-6 ${
                 idx === 0
                   ? 'sm:col-span-2 bg-brand-teal/10 border-brand-teal/20'
-                  : 'bg-surface-container/40 border-white/5'
+                  : 'bg-surface-container border-border-subtle hover:border-brand-teal/20'
               }`}
             >
               <div
-                className={`w-14 h-14 rounded-2xl flex items-center justify-center border ${
+                className={`size-14 rounded-2xl flex items-center justify-center border ${
                   idx === 0
-                    ? 'bg-brand-teal/20 border-brand-teal/30 text-brand-teal'
-                    : 'bg-white/5 border-white/10 text-white/40'
+                    ? 'bg-brand-teal/20 border-brand-teal/30 text-brand-ink'
+                    : 'bg-foreground/5 border-border-subtle text-muted-foreground'
                 }`}
               >
-                <item.icon className="w-7 h-7" />
+                <item.icon className="size-7" aria-hidden="true" />
               </div>
               <p
-                className={`text-lg leading-relaxed font-sans ${
-                  idx === 0 ? 'text-white' : 'text-white/70'
-                } [&>strong]:text-brand-teal`}
+                className={`text-base md:text-lg leading-relaxed ${
+                  idx === 0 ? 'text-foreground' : 'text-foreground/90'
+                } [&>strong]:text-brand-ink`}
               >
                 <span dangerouslySetInnerHTML={{ __html: item.text }} />
               </p>

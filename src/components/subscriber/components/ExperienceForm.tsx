@@ -15,11 +15,13 @@ export const ExperienceForm = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-col items-center justify-center text-center gap-2 mb-4">
-        <div className="w-14 h-14 rounded-2xl bg-brand-purple/10 flex items-center justify-center text-brand-purple border border-brand-purple/20 mb-2">
+        <div className="w-14 h-14 rounded-2xl bg-brand-purple/10 flex items-center justify-center text-brand-purple-ink border border-brand-purple/20 mb-2">
           <Briefcase className="w-7 h-7" />
         </div>
-        <span className="text-lg font-bold text-white">Sua Experiência</span>
-        <p className="text-sm text-white/40 max-w-md">
+        <span className="text-lg font-bold text-foreground">
+          Sua Experiência
+        </span>
+        <p className="text-sm text-muted-foreground max-w-md">
           Você tem alguma experiência na área do curso escolhido? Conta pra
           gente! (Mínimo 50 caracteres)
         </p>
@@ -27,7 +29,7 @@ export const ExperienceForm = () => {
 
       <div className="space-y-2">
         <textarea
-          className="w-full bg-black/20 border border-white/5 rounded-2xl p-6 text-white text-base focus:outline-none focus:border-brand-purple/40 transition-all placeholder:text-white/10 resize-none min-h-[200px]"
+          className="w-full bg-sunken border border-border-subtle rounded-xl px-4 py-3.5 text-foreground text-sm focus:outline-none focus:border-brand-teal/50 focus:ring-4 focus:ring-brand-teal/10 transition-all placeholder:text-muted-foreground resize-none min-h-[200px]"
           placeholder="Conte um pouco sobre sua experiência (ou diga que está começando agora)"
           value={experience}
           onChange={(e) => setExperience(e.target.value)}
@@ -35,7 +37,7 @@ export const ExperienceForm = () => {
           required
         />
         {error && (
-          <span className="text-red-400 text-[10px] font-bold uppercase tracking-wider pl-1">
+          <span className="text-danger text-xs font-semibold pl-1">
             {error}
           </span>
         )}

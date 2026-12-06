@@ -1,4 +1,4 @@
-import { Github, Instagram, Linkedin } from 'lucide-react';
+import { Github, Instagram, Linkedin, LucideIcon } from 'lucide-react';
 import { useMemo } from 'react';
 
 type SocialLink = {
@@ -8,7 +8,7 @@ type SocialLink = {
   };
   title: string;
   href: string;
-  icon: any;
+  icon: LucideIcon;
 };
 
 export const useSocialButtons = () => {
@@ -17,7 +17,7 @@ export const useSocialButtons = () => {
       {
         iconProps: {
           size: 20,
-          className: 'text-white',
+          className: 'text-foreground',
         },
         title: 'Seguir nosso perfil no instagram.',
         href: 'https://www.instagram.com/estartandodevs/',
@@ -26,7 +26,7 @@ export const useSocialButtons = () => {
       {
         iconProps: {
           size: 20,
-          className: 'text-white',
+          className: 'text-foreground',
         },
         title: 'Acessar página no linkedin.',
         href: 'https://br.linkedin.com/company/estartando-devs',
@@ -35,7 +35,7 @@ export const useSocialButtons = () => {
       {
         iconProps: {
           size: 20,
-          className: 'text-white',
+          className: 'text-foreground',
         },
         title: 'Acessar repositório no github.',
         href: 'https://github.com/estartando-devs',

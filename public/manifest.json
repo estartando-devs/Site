@@ -8,9 +8,9 @@
       "sizes": "64x64"
     }
   ],
-  "background_color": "#1E1E1E",
+  "background_color": "#121413",
   "description": "Acreditamos no poder de transformação social através da tecnologia",
   "display": "fullscreen",
   "start_url": "/",
-  "theme_color": "#81CAA8"
+  "theme_color": "#00bfa6"
 }

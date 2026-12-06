@@ -7,6 +7,7 @@ import {
   IdCardProps,
 } from '../../../components/IdCard';
 import { NotFoundIdCard } from '../../../components/NotFoundIdCard';
+import { Spinner } from '../../../components/ui';
 
 export default function TeamIdCard() {
   const router = useRouter();
@@ -18,7 +19,7 @@ export default function TeamIdCard() {
   useEffect(() => {
     if (!isReady) return;
 
-    const { name, course, city, state, team } = query;
+    const { name, course, city, state } = query;
 
     if (!name || !course) {
       setError('Missing required information');
@@ -59,7 +60,7 @@ export default function TeamIdCard() {
     return (
       <Layout>
         <div className="flex justify-center items-center min-h-[60vh]">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-teal"></div>
+          <Spinner className="size-12 text-brand-teal" />
         </div>
       </Layout>
     );

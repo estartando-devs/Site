@@ -10,9 +10,9 @@ export const BannerSoon = () => {
   );
 
   return (
-    <div className="w-full bg-brand-purple py-[70px] px-2.5 md:px-[100px] flex flex-col justify-center items-center">
+    <div className="w-full bg-brand-purple py-16 px-6 flex flex-col justify-center items-center">
       <div className="w-full max-w-[1028px] flex flex-col items-center gap-4">
-        <Typography variant="h2" weight="bold" className="text-center">
+        <Typography variant="h3" className="text-center text-white">
           Teremos mais informações em breve! Fique ligado nas nossas redes
           sociais!
         </Typography>
@@ -25,6 +25,8 @@ export const BannerSoon = () => {
                 href={href}
                 target="_blank"
                 rel="noreferrer noopener"
+                aria-label={title}
+                className="focus-ring rounded-xl p-1"
               >
                 <Icon {...iconProps} />
               </Link>

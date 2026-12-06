@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { Logo } from '..';
 import { Typography } from '../Typography';
@@ -34,58 +35,44 @@ const formatAnswer = (answer: string) => {
 
 export const CommonQuestions = ({ title, questions }: CommonQuestionsProps) => {
   return (
-    <section className="min-h-screen bg-surface-dark flex flex-col items-center px-4 py-16">
-      <div className="w-full max-w-[800px] flex flex-col md:flex-row items-center gap-8 mb-10 text-left">
-        <Link href="/" className="flex items-center no-underline shrink-0">
+    <section className="min-h-screen bg-surface-dark flex flex-col items-center px-6 py-16 md:py-24">
+      <div className="w-full max-w-[800px] flex flex-col md:flex-row items-center gap-8 mb-12 text-left">
+        <Link
+          href="/"
+          className="focus-ring flex items-center rounded-xl no-underline shrink-0"
+        >
           <Logo width={48} height={68} priority quality={30} />
         </Link>
         <Typography
-          variant="h1"
-          className="text-white text-[2.25rem] leading-tight [&>span]:text-brand-teal [&>span]:font-black"
+          variant="h2"
+          as="h1"
+          className="text-foreground [&>span]:text-brand-ink"
           dangerouslySetInnerHTML={{ __html: title }}
         />
       </div>
 
-      <div className="w-full max-w-[800px] flex flex-col">
+      <div className="w-full max-w-[800px] flex flex-col rounded-2xl border border-border-subtle bg-surface-container overflow-hidden">
         {questions.map(({ key, question, answer }, idx) => (
           <details
             key={key}
-            className="group border-b border-white/10 bg-transparent"
+            className="group border-b border-border-subtle last:border-b-0"
           >
-            <summary className="flex items-center justify-between py-8 cursor-pointer list-none hover:bg-brand-teal/5 transition-all outline-none">
-              <div className="flex items-center gap-6 flex-1">
-                <span className="text-brand-teal font-bold text-lg min-w-[2.2rem] text-right">
+            <summary className="focus-ring flex items-center justify-between gap-4 px-6 py-6 cursor-pointer list-none hover:bg-brand-teal/5 transition-colors [&::-webkit-details-marker]:hidden">
+              <div className="flex items-center gap-4 md:gap-6 flex-1">
+                <span className="text-brand-ink font-bold text-lg min-w-[2.2rem] text-right">
                   {String(idx + 1).padStart(2, '0')}.
                 </span>
-                <Typography
-                  variant="h2"
-                  className="text-lg md:text-xl font-bold text-white text-left flex-1"
-                >
+                <h2 className="font-display font-semibold text-lg md:text-xl text-foreground text-left flex-1">
                   {question}
-                </Typography>
+                </h2>
               </div>
-              <div className="text-brand-teal group-open:rotate-180 transition-transform ml-6">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="stroke-current"
-                >
-                  <path
-                    d="M6 9L12 15L18 9"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
+              <ChevronDown
+                className="size-6 shrink-0 text-brand-ink group-open:rotate-180 transition-transform motion-reduce:transition-none"
+                aria-hidden="true"
+              />
             </summary>
-            <div className="pb-8 pl-[3.7rem] pr-4">
-              <Typography
-                variant="body2"
-                className="text-white/80 leading-relaxed text-base md:text-lg"
-              >
+            <div className="px-6 pb-8 pl-[4.7rem] md:pl-[5.2rem]">
+              <Typography variant="body2" className="text-foreground/90">
                 {formatAnswer(answer)}
               </Typography>
             </div>

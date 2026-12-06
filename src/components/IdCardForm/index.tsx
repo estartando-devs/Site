@@ -4,7 +4,6 @@ import {
   BookOpen,
   Camera,
   CheckCircle,
-  Loader2,
   Mail,
   MapPin,
   User,
@@ -22,6 +21,7 @@ import { getCroppedImg } from '../../utils/cropImage';
 import { Input } from '../Input';
 import { Logo } from '../Logo';
 import { Typography } from '../Typography';
+import { Button, Spinner } from '../ui';
 
 export const IdCardForm = (props: { team?: boolean }) => {
   const router = useRouter();
@@ -158,6 +158,7 @@ export const IdCardForm = (props: { team?: boolean }) => {
       setShowCopper(false);
       setUploadStatus('success');
       showNotification('success', 'Foto processada com sucesso!');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       setUploadStatus('error');
       const msg =
@@ -169,26 +170,24 @@ export const IdCardForm = (props: { team?: boolean }) => {
   };
 
   return (
-    <div className="w-full max-w-[1200px] mx-auto px-6 py-12 flex flex-col items-center gap-12">
+    <div className="w-full max-w-6xl mx-auto px-6 py-12 flex flex-col items-center gap-12">
       <header className="flex flex-col md:flex-row items-center gap-6 md:gap-12 text-center md:text-left">
-        <Link href="/" className="hover:scale-105 transition-transform">
+        <Link
+          href="/"
+          className="focus-ring rounded-xl motion-safe:hover:scale-105 transition-transform"
+        >
           <Logo width={100} height={150} priority />
         </Link>
         <div className="flex flex-col gap-2">
-          <Typography
-            variant="h1"
-            className="text-4xl md:text-6xl font-black text-white tracking-tighter"
-          >
+          <Typography variant="h2" as="h1" className="text-foreground">
             Estartando Devs
           </Typography>
           <Typography
-            variant="h2"
-            className="text-2xl md:text-3xl font-bold uppercase tracking-[0.2em] text-white/40"
+            variant="h3"
+            as="p"
+            className="uppercase tracking-[0.2em] text-muted-foreground"
           >
-            ID CARD{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-purple">
-              2026
-            </span>
+            ID CARD <span className="text-gradient-brand">2026</span>
           </Typography>
         </div>
       </header>
@@ -197,34 +196,31 @@ export const IdCardForm = (props: { team?: boolean }) => {
         {/* Left Side: Instructions & Preview Hint */}
         <div className="flex flex-col gap-8">
           <div className="space-y-6">
-            <Typography
-              variant="h2"
-              className="text-3xl md:text-5xl font-black text-white leading-tight"
-            >
+            <Typography variant="h2" className="text-foreground">
               Gere sua carteirinha e mostre ao mundo!
             </Typography>
-            <p className="text-white/60 text-lg leading-relaxed max-w-[500px]">
+            <p className="text-muted-foreground text-base leading-relaxed max-w-[500px]">
               Crie seu ID Card personalizado em poucos segundos e compartilhe
               sua conquista nas redes sociais. Não esqueça de nos marcar!
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-4 hover:border-brand-teal/30 transition-colors">
-              <Camera className="w-8 h-8 text-brand-teal" />
-              <h4 className="text-white font-bold uppercase tracking-wider text-sm">
+            <div className="p-6 rounded-2xl bg-foreground/5 border border-border-subtle flex flex-col gap-4 hover:border-brand-teal/30 transition-colors">
+              <Camera className="size-8 text-brand-ink" />
+              <h4 className="font-display font-semibold text-foreground text-lg">
                 Foto de Perfil
               </h4>
-              <p className="text-white/40 text-xs">
+              <p className="text-muted-foreground text-xs">
                 Use uma foto clara, de preferência com fundo neutro.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-4 hover:border-brand-purple/30 transition-colors">
-              <CheckCircle className="w-8 h-8 text-brand-purple" />
-              <h4 className="text-white font-bold uppercase tracking-wider text-sm">
+            <div className="p-6 rounded-2xl bg-foreground/5 border border-border-subtle flex flex-col gap-4 hover:border-brand-purple/30 transition-colors">
+              <CheckCircle className="size-8 text-brand-purple-ink" />
+              <h4 className="font-display font-semibold text-foreground text-lg">
                 Pronto para uso
               </h4>
-              <p className="text-white/40 text-xs">
+              <p className="text-muted-foreground text-xs">
                 Baixe em alta resolução e use como avatar ou post.
               </p>
             </div>
@@ -232,7 +228,7 @@ export const IdCardForm = (props: { team?: boolean }) => {
         </div>
 
         {/* Right Side: Form */}
-        <div className="w-full bg-surface-container/30 backdrop-blur-xl p-8 md:p-12 rounded-[32px] border border-white/10 shadow-2xl">
+        <div className="w-full glass-panel p-8 md:p-12 rounded-3xl shadow-card">
           <FormProvider {...methods}>
             <form
               onSubmit={methods.handleSubmit(handleSubmit)}
@@ -260,17 +256,17 @@ export const IdCardForm = (props: { team?: boolean }) => {
                   <div className="w-full space-y-2">
                     <label
                       htmlFor="course"
-                      className="block text-[11px] font-black text-white/40 uppercase tracking-[0.2em] ml-1"
+                      className="eyebrow block ml-1 text-muted-foreground"
                     >
                       Curso
                     </label>
                     <div className="relative group">
-                      <BookOpen className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/20 group-focus-within:text-brand-teal transition-all duration-300 z-10" />
+                      <BookOpen className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground group-focus-within:text-brand-ink transition-colors duration-300 z-10" />
                       <select
                         {...methods.register('course', { required: true })}
                         name="course"
                         id="course"
-                        className="w-full h-[60px] bg-black/20 border border-white/5 rounded-2xl pl-12 pr-10 text-white text-base focus:outline-none focus:border-brand-teal/50 focus:ring-4 focus:ring-brand-teal/5 transition-all appearance-none"
+                        className="w-full bg-sunken border border-border-subtle rounded-xl py-3.5 pl-12 pr-10 text-foreground text-sm focus:outline-none focus:border-brand-teal/50 focus:ring-4 focus:ring-brand-teal/10 transition-all appearance-none"
                       >
                         <option value="" className="bg-surface-dark">
                           Selecione o curso...
@@ -287,7 +283,7 @@ export const IdCardForm = (props: { team?: boolean }) => {
                           </option>
                         ))}
                       </select>
-                      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/20 group-hover:text-brand-teal transition-colors">
+                      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground group-hover:text-brand-ink transition-colors">
                         ▼
                       </div>
                     </div>
@@ -310,10 +306,11 @@ export const IdCardForm = (props: { team?: boolean }) => {
                 />
               </div>
 
-              <div className="flex flex-col items-center gap-6 mt-4 p-6 rounded-2xl bg-white/5 border border-dashed border-white/20">
+              <div className="flex flex-col items-center gap-6 mt-4 p-6 rounded-2xl bg-foreground/5 border border-dashed border-foreground/20">
                 {imagePreview ? (
                   <div className="relative group">
-                    <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-brand-teal shadow-xl shadow-brand-teal/20">
+                    <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-brand-teal shadow-glow">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={imagePreview}
                         alt="Preview"
@@ -322,19 +319,19 @@ export const IdCardForm = (props: { team?: boolean }) => {
                     </div>
                     <label
                       htmlFor="file-input"
-                      className="absolute -bottom-2 -right-2 bg-brand-purple p-2 rounded-full cursor-pointer hover:scale-110 transition-transform shadow-lg"
+                      className="absolute -bottom-2 -right-2 bg-brand-purple text-white p-2 rounded-full cursor-pointer motion-safe:hover:scale-110 transition-transform shadow-card"
                     >
-                      <Camera className="w-4 h-4 text-white" />
+                      <Camera className="size-4 text-white" />
                     </label>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-3">
-                    <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
-                      <Camera className="w-8 h-8 text-white/20" />
+                    <div className="w-16 h-16 rounded-full bg-foreground/5 flex items-center justify-center border border-border-subtle">
+                      <Camera className="w-8 h-8 text-muted-foreground" />
                     </div>
                     <Typography
                       variant="body3"
-                      className="text-white/40 text-center text-xs"
+                      className="text-muted-foreground text-center text-xs"
                     >
                       Clique abaixo para selecionar sua foto
                     </Typography>
@@ -350,24 +347,21 @@ export const IdCardForm = (props: { team?: boolean }) => {
                 />
                 <label
                   htmlFor="file-input"
-                  className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-8 py-3 hover:bg-white/5 transition-all text-white font-bold text-sm"
+                  className="focus-within:ring-2 cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl border border-border-subtle px-8 py-3 hover:bg-foreground/5 transition-colors text-foreground font-bold text-sm"
                 >
                   {imagePreview ? 'Trocar Foto' : 'Selecionar Foto'}
                 </label>
               </div>
 
-              <button
+              <Button
                 type="submit"
+                size="lg"
                 disabled={!imagePreview || isSubmitting}
-                className={`w-full py-5 rounded-2xl font-black text-xl text-white transition-all flex items-center justify-center gap-3 shadow-2xl ${
-                  imagePreview && !isSubmitting
-                    ? 'bg-gradient-to-r from-brand-teal to-brand-purple hover:opacity-90 hover:scale-[1.01] active:scale-[0.99] shadow-brand-teal/20'
-                    : 'bg-white/5 text-white/20 cursor-not-allowed border border-white/5'
-                }`}
+                className="w-full"
               >
-                {isSubmitting && <Loader2 className="w-6 h-6 animate-spin" />}
+                {isSubmitting && <Spinner label="Gerando" />}
                 {isSubmitting ? 'Gerando...' : 'Criar ID Card'}
-              </button>
+              </Button>
             </form>
           </FormProvider>
         </div>
@@ -377,13 +371,14 @@ export const IdCardForm = (props: { team?: boolean }) => {
       <AnimatePresence>
         {notification && (
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            className={`fixed bottom-10 left-1/2 -translate-x-1/2 px-8 py-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex items-center gap-4 z-[500] border backdrop-blur-xl ${
+            role="status"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className={`fixed bottom-10 left-1/2 -translate-x-1/2 px-8 py-4 rounded-2xl shadow-card flex items-center gap-4 z-[500] border backdrop-blur-xl ${
               notification.type === 'success'
-                ? 'bg-emerald-500/90 border-emerald-400/50 text-white'
-                : 'bg-red-500/90 border-red-400/50 text-white'
+                ? 'bg-success-solid/90 border-success/50 text-white'
+                : 'bg-danger-solid/90 border-danger/50 text-white'
             }`}
           >
             {notification.type === 'success' ? (
@@ -405,25 +400,27 @@ export const IdCardForm = (props: { team?: boolean }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-surface-dark/95 backdrop-blur-md z-[600] flex flex-col items-center justify-center p-6"
+            className="fixed inset-0 bg-surface-deep/90 backdrop-blur-md z-[600] flex flex-col items-center justify-center p-6"
           >
-            <div className="w-full max-w-2xl bg-surface-container rounded-[32px] overflow-hidden border border-white/10 shadow-3xl flex flex-col">
-              <div className="p-8 border-b border-white/5 flex justify-between items-center">
+            <div className="w-full max-w-2xl bg-surface-container rounded-3xl overflow-hidden border border-border-subtle shadow-card flex flex-col">
+              <div className="p-8 border-b border-border-subtle flex justify-between items-center">
                 <Typography
                   variant="h3"
-                  className="text-white font-black uppercase tracking-widest text-xl"
+                  className="text-foreground uppercase tracking-widest"
                 >
                   Ajuste sua foto
                 </Typography>
-                <button
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Fechar"
                   onClick={() => setShowCopper(false)}
-                  className="text-white/40 hover:text-white transition-colors"
                 >
                   ✕
-                </button>
+                </Button>
               </div>
 
-              <div className="relative h-[400px] bg-black/50">
+              <div className="relative h-[400px] bg-surface-deep/70">
                 <Cropper
                   image={image as string}
                   crop={crop}
@@ -437,7 +434,7 @@ export const IdCardForm = (props: { team?: boolean }) => {
                 />
               </div>
 
-              <div className="p-8 flex flex-col sm:flex-row gap-4 items-center justify-between bg-white/5">
+              <div className="p-8 flex flex-col sm:flex-row gap-4 items-center justify-between bg-foreground/5">
                 <div className="flex-1 w-full px-4">
                   <input
                     type="range"
@@ -447,26 +444,23 @@ export const IdCardForm = (props: { team?: boolean }) => {
                     step={0.1}
                     aria-labelledby="Zoom"
                     onChange={(e) => setZoom(Number(e.target.value))}
-                    className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-brand-teal"
+                    className="w-full h-1.5 bg-foreground/10 rounded-full appearance-none cursor-pointer accent-brand-teal focus-ring"
                   />
                 </div>
                 <div className="flex gap-4">
-                  <button
+                  <Button
+                    variant="secondary"
                     onClick={() => setShowCopper(false)}
-                    className="px-8 py-3 rounded-xl bg-white/5 text-white font-bold hover:bg-white/10 transition-all"
                   >
                     Cancelar
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={handleUpload}
                     disabled={uploadStatus === 'loading'}
-                    className="px-8 py-3 rounded-xl bg-gradient-to-r from-brand-teal to-brand-purple text-white font-bold hover:opacity-90 flex items-center gap-2 shadow-lg shadow-brand-teal/20"
                   >
-                    {uploadStatus === 'loading' && (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    )}
+                    {uploadStatus === 'loading' && <Spinner />}
                     Confirmar
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

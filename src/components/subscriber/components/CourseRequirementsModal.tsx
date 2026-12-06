@@ -1,6 +1,7 @@
 import { BookOpen, CheckCircle2, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FC } from 'react';
+import { Button } from '../../ui';
 
 interface RequirementBlock {
   title: string;
@@ -92,33 +93,36 @@ export const CourseRequirementsModal: FC<CourseRequirementsModalProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-surface-deep/70 backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="bg-surface-container border border-white/10 text-white rounded-3xl shadow-2xl max-w-2xl w-full relative z-10 overflow-hidden max-h-[85vh] flex flex-col"
+            role="dialog"
+            aria-modal="true"
+            className="bg-surface-container border border-border-subtle text-foreground rounded-3xl shadow-card max-w-2xl w-full relative z-10 overflow-hidden max-h-[85vh] flex flex-col"
           >
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-purple to-brand-teal" />
 
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 p-2 text-white/20 hover:text-white hover:bg-white/5 rounded-full transition-all"
+              aria-label="Fechar"
+              className="focus-ring absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground hover:bg-foreground/5 rounded-full transition-colors"
             >
               <X size={24} />
             </button>
 
             <header className="shrink-0 flex flex-col items-center text-center space-y-4 p-8 pb-4">
-              <div className="w-16 h-16 rounded-2xl bg-brand-purple/10 flex items-center justify-center text-brand-purple border border-brand-purple/20">
+              <div className="w-16 h-16 rounded-2xl bg-brand-purple/10 flex items-center justify-center text-brand-purple-ink border border-brand-purple/20">
                 <BookOpen className="w-8 h-8" />
               </div>
               <div className="space-y-1">
-                <h2 className="text-2xl font-bold font-display uppercase tracking-tight">
+                <h2 className="text-2xl font-bold font-display">
                   Requisitos do Curso
                 </h2>
-                <p className="text-white/40 font-medium">
+                <p className="text-muted-foreground font-medium">
                   {requirements.subtitle}
                 </p>
               </div>
@@ -129,17 +133,17 @@ export const CourseRequirementsModal: FC<CourseRequirementsModalProps> = ({
                 {requirements.blocks.map((block, idx) => (
                   <div
                     key={idx}
-                    className="p-4 bg-black/20 rounded-2xl border border-white/5"
+                    className="p-4 bg-sunken rounded-2xl border border-border-subtle"
                   >
-                    <p className="text-sm font-bold text-white mb-3">
+                    <p className="text-sm font-bold text-foreground mb-3">
                       {block.title}
                     </p>
                     {block.items && (
                       <div className="space-y-2">
                         {block.items.map((item, itemIdx) => (
                           <div key={itemIdx} className="flex items-start gap-3">
-                            <CheckCircle2 className="w-4 h-4 text-brand-teal shrink-0 mt-0.5" />
-                            <p className="text-sm text-white/70 font-medium leading-relaxed">
+                            <CheckCircle2 className="w-4 h-4 text-brand-ink shrink-0 mt-0.5" />
+                            <p className="text-sm text-muted-foreground leading-relaxed">
                               {item}
                             </p>
                           </div>
@@ -152,12 +156,9 @@ export const CourseRequirementsModal: FC<CourseRequirementsModalProps> = ({
             </div>
 
             <div className="shrink-0 text-center p-8 pt-4">
-              <button
-                className="w-full bg-brand-teal text-surface-dark font-black py-4 rounded-2xl transition-all hover:bg-brand-teal/90 shadow-[0_4px_20px_rgba(0,191,166,0.3)] hover:scale-[1.02] active:scale-[0.98]"
-                onClick={onClose}
-              >
+              <Button size="lg" className="w-full" onClick={onClose}>
                 ESTOU DE ACORDO, QUERO CONTINUAR
-              </button>
+              </Button>
             </div>
           </motion.div>
         </div>

@@ -4,9 +4,10 @@ import {
   Header,
   HowWeDo,
   Layout,
-  OurResults,
+  Navbar,
   SelectiveProcess,
   StudentProfile,
+  Support,
   WhatWeTeach,
 } from '../components';
 import { Modalities } from '../components/Modalities';
@@ -23,6 +24,7 @@ const Home = () => {
     <Layout>
       {/* BannerApproved e ApprovedSection removidos — processo seletivo anterior encerrado */}
       {/* <BannerApproved /> */}
+      <Navbar />
       <Header />
       {/* <ApprovedSection /> */}
       <WhatWeTeach {...whatWeTeachMock} />
@@ -31,7 +33,7 @@ const Home = () => {
       <HowWeDo {...howWeDoMock} />
       <StudentProfile {...studentProfileSection} />
       <SelectiveProcess {...scheduleMock} />
-      <OurResults />
+      <Support />
       <Footer />
     </Layout>
   );

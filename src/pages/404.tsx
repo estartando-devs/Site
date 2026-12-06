@@ -9,13 +9,13 @@ export default function NotfoundPage() {
       <div className="h-full flex flex-col gap-8">
         <div className="p-10">
           <header>
-            <Link href="/">
+            <Link href="/" className="focus-ring inline-block rounded-xl">
               <Logo width={48} height={68} priority quality={30} />
             </Link>
           </header>
         </div>
         <div className="flex-1 flex flex-col justify-center items-center px-10">
-          <Typography variant="h1" className="text-white">
+          <Typography variant="h2" as="h1" className="text-foreground">
             Oops! Página não encontrada.
           </Typography>
         </div>

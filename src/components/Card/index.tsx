@@ -8,7 +8,7 @@ export const Card = ({
   ...props
 }: PropsWithChildren<CardProps>) => (
   <div
-    className={`flex bg-surface-container/60 shadow-lg rounded-[4px] border border-white/5 ${className}`}
+    className={`flex rounded-2xl border border-border-subtle bg-surface-container shadow-card ${className}`}
     {...props}
   >
     {children}

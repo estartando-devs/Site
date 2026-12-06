@@ -22,6 +22,7 @@ import { resolveUtm } from '@/utils/resolveUtm';
 import { ConfirmationModal } from './ConfirmationModal';
 import { ErrorModal } from './ErrorModal';
 
+import { Button, Spinner } from '../ui';
 import { AddressForm } from './components/AddressForm';
 import { ConfirmationStep } from './components/ConfirmationStep';
 import { CourseRequirementsModal } from './components/CourseRequirementsModal';
@@ -263,76 +264,78 @@ export const Subscriber = () => {
 
   if (IS_REGISTRATION_CLOSED) {
     return (
-      <div className="min-h-screen py-12 px-4 sm:px-6 flex flex-col items-center justify-center">
+      <div className="min-h-screen py-12 px-6 flex flex-col items-center justify-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="max-w-2xl w-full text-center space-y-10"
         >
           <div className="flex flex-col items-center gap-6">
-            <div className="w-24 h-24 rounded-3xl bg-brand-purple/10 flex items-center justify-center text-brand-purple border border-brand-purple/20 shadow-[0_0_50px_rgba(108,99,255,0.15)] relative">
-              <div className="absolute inset-0 blur-2xl bg-brand-purple/20 rounded-full animate-pulse"></div>
-              <AlertTriangle size={48} className="relative z-10" />
+            <div className="size-24 rounded-3xl bg-brand-purple/10 flex items-center justify-center text-brand-purple-ink border border-brand-purple/20 shadow-glow-purple relative">
+              <div className="absolute inset-0 blur-2xl bg-brand-purple/20 rounded-full motion-safe:animate-pulse"></div>
+              <AlertTriangle
+                size={48}
+                className="relative z-10"
+                aria-hidden="true"
+              />
             </div>
             <div className="space-y-3">
-              <h1 className="font-display text-4xl sm:text-5xl text-white font-black tracking-tight uppercase">
+              <h1 className="font-display font-bold text-3xl md:text-5xl tracking-tight text-foreground">
                 Inscrições Encerradas
               </h1>
-              <p className="text-white/60 text-lg font-medium">
+              <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
                 O período de inscrições para o ciclo {year} chegou ao fim.
               </p>
             </div>
           </div>
 
-          <div className="glass-panel p-8 sm:p-12 rounded-[40px] border border-white/5 shadow-2xl relative overflow-hidden group">
+          <div className="glass-panel p-8 sm:p-12 rounded-3xl shadow-card relative overflow-hidden group">
             <div className="absolute -right-20 -top-20 w-64 h-64 bg-brand-teal/10 rounded-full blur-[80px] pointer-events-none group-hover:scale-110 transition-transform duration-700" />
 
             <div className="relative z-10 space-y-8">
               <div className="space-y-4">
-                <h2 className="text-xl font-bold text-white uppercase tracking-wider">
+                <h2 className="font-display font-semibold text-lg text-foreground">
                   Obrigado pelo interesse!
                 </h2>
-                <p className="text-white/40 leading-relaxed max-w-md mx-auto">
+                <p className="text-muted-foreground leading-relaxed max-w-md mx-auto">
                   Agradecemos a todos que demonstraram interesse. Se você já
                   realizou sua inscrição, fique de olho no seu e-mail para os
                   próximos passos do processo seletivo.
                 </p>
 
                 <div className="bg-brand-teal/10 border border-brand-teal/20 rounded-2xl p-5 mt-6">
-                  <p className="text-brand-teal text-sm font-bold leading-relaxed">
+                  <p className="text-brand-ink text-sm font-bold leading-relaxed">
                     🚀 Prepare-se! Fique de olho nas nossas redes sociais para
                     acompanhar novidades sobre os próximos ciclos de inscrições.
                   </p>
                 </div>
               </div>
 
-              <div className="h-px w-full bg-white/5" />
+              <div className="h-px w-full bg-border-subtle" />
 
               <div className="space-y-6">
-                <p className="text-xs font-black text-brand-teal uppercase tracking-[0.3em]">
-                  Acompanhe nossas redes
-                </p>
+                <p className="eyebrow text-brand-ink">Acompanhe nossas redes</p>
                 <div className="flex items-center justify-center gap-4">
                   <a
                     href="https://instagram.com/estartandodevs"
                     target="_blank"
                     rel="noreferrer"
-                    className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:bg-brand-purple/20 hover:border-brand-purple/30 transition-all duration-300 group"
+                    className="focus-ring size-14 rounded-2xl bg-foreground/5 border border-border-subtle flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-brand-purple/20 hover:border-brand-purple/30 transition-colors duration-300 group"
                   >
                     <Instagram
                       size={24}
-                      className="group-hover:scale-110 transition-transform"
+                      className="motion-safe:group-hover:scale-110 transition-transform"
                     />
                   </a>
                   <a
                     href="https://estartandodevs.com.br"
                     target="_blank"
                     rel="noreferrer"
-                    className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:bg-brand-teal/20 hover:border-brand-teal/30 transition-all duration-300 group"
+                    className="focus-ring size-14 rounded-2xl bg-foreground/5 border border-border-subtle flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-brand-teal/20 hover:border-brand-teal/30 transition-colors duration-300 group"
                   >
                     <Globe
                       size={24}
-                      className="group-hover:scale-110 transition-transform"
+                      className="motion-safe:group-hover:scale-110 transition-transform"
                     />
                   </a>
                 </div>
@@ -340,7 +343,7 @@ export const Subscriber = () => {
             </div>
           </div>
 
-          <p className="text-white/20 text-xs font-bold uppercase tracking-widest">
+          <p className="eyebrow text-muted-foreground">
             Estartando Devs • Transformando vidas através da tecnologia
           </p>
         </motion.div>
@@ -349,7 +352,7 @@ export const Subscriber = () => {
   }
 
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 flex flex-col items-center">
+    <div className="min-h-screen py-12 px-6 flex flex-col items-center">
       <div className="max-w-4xl mx-auto w-full space-y-12">
         <RequirementsModal
           open={showRequirementsModal}
@@ -374,20 +377,20 @@ export const Subscriber = () => {
 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="space-y-2">
-            <h2 className="font-display text-[36px] text-white font-bold tracking-tight uppercase">
+            <h2 className="font-display font-bold text-3xl md:text-5xl tracking-tight text-foreground">
               Inscrições {year} —{' '}
-              <span className="text-brand-purple">Impulso Abertas</span>
+              <span className="text-brand-purple-ink">Impulso Abertas</span>
             </h2>
-            <p className="text-white/60 max-w-2xl leading-relaxed">
+            <p className="text-muted-foreground text-base max-w-2xl leading-relaxed">
               Faça parte da próxima turma do Estartando Devs e inicie sua
               jornada na tecnologia. Neste ciclo, as inscrições estão abertas
               exclusivamente para a trilha{' '}
-              <span className="text-white font-semibold">Impulso</span>.
+              <span className="text-foreground font-semibold">Impulso</span>.
             </p>
           </div>
         </div>
 
-        <div className="glass-panel p-6 sm:p-10 rounded-3xl border border-white/5 shadow-2xl relative overflow-hidden group">
+        <div className="glass-panel p-6 sm:p-10 rounded-3xl shadow-card relative overflow-hidden group">
           <div className="absolute -right-20 -top-20 w-64 h-64 bg-brand-teal/10 rounded-full blur-[80px] pointer-events-none group-hover:scale-110 transition-transform duration-700" />
 
           <Stepper
@@ -404,9 +407,9 @@ export const Subscriber = () => {
               {step === 0 && (
                 <motion.div
                   key="step-0"
-                  exit={{ opacity: 0, x: -40 }}
+                  exit={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  initial={{ opacity: 0, x: 40 }}
+                  initial={{ opacity: 0, x: 16 }}
                   transition={{ duration: 0.18, ease: 'easeInOut' }}
                 >
                   <TrackSelector
@@ -420,9 +423,9 @@ export const Subscriber = () => {
               {step === 1 && (
                 <motion.div
                   key="step-1"
-                  exit={{ opacity: 0, x: -40 }}
+                  exit={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  initial={{ opacity: 0, x: 40 }}
+                  initial={{ opacity: 0, x: 16 }}
                   transition={{ duration: 0.18, ease: 'easeInOut' }}
                 >
                   <CourseSelector
@@ -435,9 +438,9 @@ export const Subscriber = () => {
               {step === 2 && (
                 <motion.div
                   key="step-2"
-                  exit={{ opacity: 0, x: -40 }}
+                  exit={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  initial={{ opacity: 0, x: 40 }}
+                  initial={{ opacity: 0, x: 16 }}
                   transition={{ duration: 0.18, ease: 'easeInOut' }}
                 >
                   <PersonalDataForm />
@@ -446,9 +449,9 @@ export const Subscriber = () => {
               {step === 3 && (
                 <motion.div
                   key="step-3"
-                  exit={{ opacity: 0, x: -40 }}
+                  exit={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  initial={{ opacity: 0, x: 40 }}
+                  initial={{ opacity: 0, x: 16 }}
                   transition={{ duration: 0.18, ease: 'easeInOut' }}
                 >
                   <AddressForm />
@@ -457,9 +460,9 @@ export const Subscriber = () => {
               {step === 4 && (
                 <motion.div
                   key="step-4"
-                  exit={{ opacity: 0, x: -40 }}
+                  exit={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  initial={{ opacity: 0, x: 40 }}
+                  initial={{ opacity: 0, x: 16 }}
                   transition={{ duration: 0.18, ease: 'easeInOut' }}
                 >
                   <ExperienceForm />
@@ -468,9 +471,9 @@ export const Subscriber = () => {
               {step === 5 && (
                 <motion.div
                   key="step-5"
-                  exit={{ opacity: 0, x: -40 }}
+                  exit={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  initial={{ opacity: 0, x: 40 }}
+                  initial={{ opacity: 0, x: 16 }}
                   transition={{ duration: 0.18, ease: 'easeInOut' }}
                 >
                   <ReasonForm />
@@ -479,9 +482,9 @@ export const Subscriber = () => {
               {step === 6 && (
                 <motion.div
                   key="step-6"
-                  exit={{ opacity: 0, x: -40 }}
+                  exit={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  initial={{ opacity: 0, x: 40 }}
+                  initial={{ opacity: 0, x: 16 }}
                   transition={{ duration: 0.18, ease: 'easeInOut' }}
                 >
                   <ConfirmationStep
@@ -503,29 +506,27 @@ export const Subscriber = () => {
             </AnimatePresence>
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-between pt-10 mt-10 border-t border-white/5 gap-4">
-            <button
-              type="button"
-              className="px-8 py-3.5 rounded-xl bg-surface-variant/50 border border-white/5 text-white/60 font-bold text-sm hover:bg-surface-variant hover:text-white transition-all w-full sm:w-auto disabled:opacity-30"
+          <div className="flex flex-col sm:flex-row justify-between pt-10 mt-10 border-t border-border-subtle gap-4">
+            <Button
+              variant="secondary"
+              className="w-full sm:w-auto"
               onClick={() => setStep((s) => Math.max(0, s - 1))}
               disabled={step === 0 || loading}
             >
               Voltar
-            </button>
+            </Button>
             {step < 6 ? (
-              <button
-                type="button"
-                className="px-8 py-3.5 rounded-xl bg-brand-teal text-surface-dark font-bold text-sm hover:bg-brand-teal/90 transition-all shadow-[0_4px_20px_0_rgba(0,191,166,0.3)] w-full sm:w-auto disabled:opacity-40 disabled:cursor-not-allowed"
+              <Button
+                className="w-full sm:w-auto"
                 onClick={() => setStep((s) => Math.min(6, s + 1))}
                 disabled={!isStepValid[step] || loading}
               >
                 Continuar
-              </button>
+              </Button>
             ) : (
-              <button
-                type="button"
+              <Button
                 onClick={handleSubmit}
-                className="px-8 py-3.5 rounded-xl bg-brand-teal text-surface-dark font-bold text-sm hover:bg-brand-teal/90 transition-all shadow-[0_4px_20px_0_rgba(0,191,166,0.3)] w-full sm:w-auto disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full sm:w-auto"
                 disabled={
                   availability !== true ||
                   !acceptedPolicy ||
@@ -534,8 +535,9 @@ export const Subscriber = () => {
                   loading
                 }
               >
+                {loading && <Spinner label="Enviando" />}
                 {loading ? 'Enviando...' : 'Finalizar inscrição'}
-              </button>
+              </Button>
             )}
           </div>
         </div>

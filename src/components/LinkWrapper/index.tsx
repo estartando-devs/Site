@@ -9,9 +9,9 @@ type LinkProps = {
 };
 
 const colorMapping = {
-  primary: 'bg-brand-teal text-surface-dark',
-  purple: 'bg-brand-purple text-white',
-  white: 'bg-white text-surface-dark',
+  primary: 'bg-brand-teal text-surface-dark shadow-glow',
+  purple: 'bg-brand-purple text-white shadow-glow-purple',
+  white: 'bg-foreground text-surface-dark shadow-card',
 };
 
 const LinkWrapper = ({
@@ -23,13 +23,13 @@ const LinkWrapper = ({
   ...props
 }: PropsWithChildren<LinkProps>) => (
   <div
-    className={`inline-flex items-center justify-center rounded-md font-bold transition-all hover:opacity-90 shadow-md ${colorMapping[color]} ${className}`}
+    className={`inline-flex items-center justify-center rounded-xl font-bold transition-all hover:opacity-90 ${colorMapping[color]} ${className}`}
     {...props}
   >
     <Link
       href={href}
       legacyBehavior={legacyBehavior}
-      className="w-full text-center py-3.5 px-6 no-underline text-inherit"
+      className="focus-ring w-full rounded-xl text-center py-3.5 px-6 no-underline text-inherit"
     >
       {children}
     </Link>

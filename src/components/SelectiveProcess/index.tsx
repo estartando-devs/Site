@@ -9,47 +9,50 @@ export const SelectiveProcess = ({
   schedule,
 }: ScheduleSectionProps) => {
   return (
-    <section className="w-full bg-[#0f1110] py-32 overflow-hidden">
-      <div className="max-w-desktop_fullhd mx-auto px-8 md:px-30 flex flex-col gap-24">
+    <section
+      id="processo-seletivo"
+      className="w-full bg-surface-dark py-24 md:py-32 overflow-hidden"
+    >
+      <div className="max-w-6xl mx-auto px-6 flex flex-col gap-24">
         {/* Stages Info */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-start">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="space-y-8"
           >
             <Typography
               variant="h2"
-              className="text-[40px] md:text-[56px] font-black text-white leading-[1.1] uppercase italic tracking-tighter pr-8 [&>span]:text-brand-teal"
+              className="text-foreground pr-8 [&>span]:text-brand-ink"
               dangerouslySetInnerHTML={{ __html: title }}
             />
-            <div className="w-24 h-2 bg-brand-teal rounded-full" />
+            <div className="w-24 h-1.5 bg-gradient-brand rounded-full" />
           </motion.div>
 
-          <div className="grid grid-cols-1 gap-10">
+          <div className="grid grid-cols-1 gap-6">
             {stagesList.map(({ key, stage }, idx) => (
               <motion.div
                 key={key}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.2 }}
-                className="group p-5 md:p-8 rounded-3xl bg-surface-container/40 border border-white/5 hover:border-brand-teal/30 transition-all shadow-xl relative overflow-hidden"
+                transition={{ delay: idx * 0.1 }}
+                className="group p-6 md:p-8 rounded-3xl bg-surface-container border border-border-subtle hover:border-brand-teal/30 transition-colors shadow-card relative overflow-hidden"
               >
-                <div className="absolute -right-4 -top-4 w-24 h-24 bg-brand-teal/5 rounded-full blur-2xl group-hover:bg-brand-teal/10 transition-all" />
+                <div className="absolute -right-4 -top-4 w-24 h-24 bg-brand-teal/5 rounded-full blur-2xl group-hover:bg-brand-teal/10 transition-colors" />
                 <div className="relative z-10 space-y-4">
-                  <div className="flex items-center gap-3 md:gap-6">
-                    <div className="w-8 h-8 md:w-12 md:h-12 rounded-lg md:rounded-2xl bg-brand-teal/10 border border-brand-teal/20 flex items-center justify-center shrink-0">
-                      <span className="font-display font-black text-brand-teal text-base md:text-xl">
+                  <div className="flex items-center gap-4 md:gap-6">
+                    <div className="size-10 md:size-12 rounded-xl bg-brand-teal/10 border border-brand-teal/20 flex items-center justify-center shrink-0">
+                      <span className="font-display font-bold text-brand-ink text-base md:text-xl">
                         {idx + 1}
                       </span>
                     </div>
-                    <h3 className="text-base md:text-xl font-display font-black text-white uppercase tracking-tight group-hover:text-brand-teal transition-colors">
+                    <h3 className="font-display font-semibold text-lg text-foreground group-hover:text-brand-ink transition-colors">
                       {stage.title}
                     </h3>
                   </div>
-                  <p className="text-xs md:text-base text-white/50 leading-relaxed font-medium w-full px-1">
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                     {stage.description}
                   </p>
                 </div>
@@ -61,12 +64,13 @@ export const SelectiveProcess = ({
         {/* Timeline Grid */}
         <div className="space-y-12">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-white/40">
+            <h3 className="eyebrow text-muted-foreground">
               Cronograma do Processo
             </h3>
-            <div className="h-px flex-1 bg-white/5 hidden md:block mx-10" />
-            <div className="flex items-center gap-2 text-brand-teal text-xs font-bold">
-              <Clock className="w-4 h-4" /> CICLO 2026 — IMPULSO
+            <div className="h-px flex-1 bg-border-subtle hidden md:block mx-10" />
+            <div className="flex items-center gap-2 text-brand-ink text-xs font-bold">
+              <Clock className="size-4" aria-hidden="true" /> CICLO 2026 —
+              IMPULSO
             </div>
           </div>
 
@@ -74,47 +78,49 @@ export const SelectiveProcess = ({
             {schedule.map((item, idx) => (
               <motion.div
                 key={item.key}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className={`relative p-8 rounded-[32px] border-2 flex flex-col gap-6 transition-all duration-500 ${
+                transition={{ delay: idx * 0.08 }}
+                className={`relative p-8 rounded-3xl border flex flex-col gap-6 transition-colors duration-300 ${
                   !item.disable
-                    ? 'bg-brand-teal/10 border-brand-teal/30 shadow-[0_10px_40px_rgba(0,191,166,0.1)]'
-                    : 'bg-white/[0.02] border-white/5 opacity-40 grayscale'
+                    ? 'bg-brand-teal/10 border-brand-teal/30 shadow-glow'
+                    : 'bg-foreground/[0.03] border-border-subtle'
                 }`}
               >
                 {!item.disable && (
-                  <div className="absolute -top-3 left-8 bg-brand-teal text-surface-dark px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest animate-bounce">
+                  <div className="eyebrow absolute -top-3 left-8 bg-brand-teal text-surface-dark px-3 py-1 rounded-full motion-safe:animate-bounce">
                     Agora
                   </div>
                 )}
 
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-colors ${
+                  className={`size-10 rounded-xl flex items-center justify-center border transition-colors ${
                     !item.disable
                       ? 'bg-brand-teal border-brand-teal text-surface-dark'
-                      : 'bg-white/5 border-white/10 text-white/20'
+                      : 'bg-foreground/5 border-border-subtle text-muted-foreground'
                   }`}
                 >
                   {!item.disable ? (
-                    <CheckCircle2 className="w-5 h-5" />
+                    <CheckCircle2 className="size-5" aria-hidden="true" />
                   ) : (
-                    <Circle className="w-5 h-5" />
+                    <Circle className="size-5" aria-hidden="true" />
                   )}
                 </div>
 
                 <div className="space-y-2">
                   <h4
-                    className={`font-display font-black text-lg leading-tight uppercase tracking-tight ${
-                      !item.disable ? 'text-white' : 'text-white/40'
+                    className={`font-display font-semibold text-lg leading-tight ${
+                      !item.disable
+                        ? 'text-foreground'
+                        : 'text-muted-foreground'
                     }`}
                   >
                     {item.title}
                   </h4>
                   <p
                     className={`text-sm font-bold ${
-                      !item.disable ? 'text-brand-teal' : 'text-white/20'
+                      !item.disable ? 'text-brand-ink' : 'text-muted-foreground'
                     }`}
                   >
                     {item.description}

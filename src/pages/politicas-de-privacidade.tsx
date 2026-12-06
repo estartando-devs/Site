@@ -15,24 +15,27 @@ export default function PoliticasDePrivacidade() {
 
       <div className="min-h-screen flex flex-col">
         <header className="p-10">
-          <Link href="/">
+          <Link href="/" className="focus-ring inline-block rounded-xl">
             <Logo width={48} height={68} priority quality={30} />
           </Link>
         </header>
 
-        <main className="flex-1 max-w-desktop_fullhd mx-auto px-8 md:px-30 py-12">
+        <main className="flex-1 max-w-6xl mx-auto px-6 py-12">
           <div className="space-y-12">
             <header className="space-y-4">
-              <Typography variant="h1" className="text-white">
-                Política de <span className="text-brand-teal">Privacidade</span>
+              <Typography variant="h2" as="h1" className="text-foreground">
+                Política de <span className="text-brand-ink">Privacidade</span>
               </Typography>
-              <Typography variant="body2" className="text-white/40 font-medium">
+              <Typography
+                variant="body2"
+                className="text-muted-foreground font-medium"
+              >
                 Esta Política de Privacidade foi atualizada pela última vez em
                 05 de Março de 2021.
               </Typography>
             </header>
 
-            <div className="space-y-10 max-w-4xl text-white/70">
+            <div className="space-y-10 max-w-4xl text-muted-foreground">
               <Typography variant="body2" className="leading-relaxed">
                 Agradecemos sua participação no Estartando Devs. O Estartando
                 Devs respeita a privacidade dos usuários e deseja que todos
@@ -43,7 +46,7 @@ export default function PoliticasDePrivacidade() {
               </Typography>
 
               <section className="space-y-6">
-                <Typography variant="h3" className="text-brand-teal">
+                <Typography variant="h3" className="text-brand-ink">
                   1. Tipos de Dados Coletados
                 </Typography>
                 <div className="space-y-4">
@@ -62,7 +65,7 @@ export default function PoliticasDePrivacidade() {
               </section>
 
               <section className="space-y-6">
-                <Typography variant="h3" className="text-brand-teal">
+                <Typography variant="h3" className="text-brand-ink">
                   2. Finalidade dos dados dos inscritos
                 </Typography>
                 <div className="space-y-4">
@@ -76,7 +79,7 @@ export default function PoliticasDePrivacidade() {
                   </Typography>
                   <Typography
                     variant="body2"
-                    className="leading-relaxed font-bold text-white/90"
+                    className="leading-relaxed font-bold text-foreground/90"
                   >
                     Os dados colhidos quando o usuário utiliza os Serviços são
                     usados para:
@@ -107,12 +110,12 @@ export default function PoliticasDePrivacidade() {
               </section>
 
               <section className="space-y-6">
-                <Typography variant="h3" className="text-brand-teal">
+                <Typography variant="h3" className="text-brand-ink">
                   3. Com quem são compartilhados os dados dos usuários:
                 </Typography>
                 <div className="space-y-4">
                   <Typography variant="body2" className="leading-relaxed">
-                    <strong className="text-white/90">
+                    <strong className="text-foreground/90">
                       Com os instrutores:
                     </strong>{' '}
                     Compartilhamos dados sobre o usuário com do conteúdo
@@ -121,7 +124,7 @@ export default function PoliticasDePrivacidade() {
                     usuário e outros alunos.
                   </Typography>
                   <Typography variant="body2" className="leading-relaxed">
-                    <strong className="text-white/90">
+                    <strong className="text-foreground/90">
                       Para segurança e conformidade com a lei:
                     </strong>{' '}
                     Poderemos divulgar os dados do usuário a terceiros se (a
@@ -155,7 +158,7 @@ export default function PoliticasDePrivacidade() {
                     </li>
                   </ul>
                   <Typography variant="body2" className="leading-relaxed">
-                    <strong className="text-white/90">
+                    <strong className="text-foreground/90">
                       Com a permissão do usuário:
                     </strong>{' '}
                     Com consentimento do usuário, podemos compartilhar dados com
@@ -165,7 +168,7 @@ export default function PoliticasDePrivacidade() {
               </section>
 
               <section className="space-y-6">
-                <Typography variant="h3" className="text-brand-teal">
+                <Typography variant="h3" className="text-brand-ink">
                   4. Direitos dos usuários
                 </Typography>
                 <div className="space-y-4">
@@ -186,7 +189,7 @@ export default function PoliticasDePrivacidade() {
                     contato conosco em{' '}
                     <a
                       href="mailto:estartandodevs@gmail.com"
-                      className="text-brand-teal hover:underline transition-colors"
+                      className="text-brand-ink hover:underline transition-colors"
                     >
                       estartandodevs@gmail.com
                     </a>

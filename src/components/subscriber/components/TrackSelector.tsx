@@ -22,7 +22,7 @@ export const TrackSelector = ({
 }: Props) => {
   return (
     <div className="flex flex-col items-center gap-6">
-      <span className="text-base sm:text-lg font-semibold text-brand-teal/80 mb-2">
+      <span className="text-base sm:text-lg font-semibold text-brand-ink mb-2">
         Qual trilha você quer seguir?
       </span>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-2xl">
@@ -36,13 +36,13 @@ export const TrackSelector = ({
               key={track.value}
               type="button"
               disabled={isDisabled}
-              className={`flex flex-col items-start gap-4 p-6 rounded-3xl border transition-all duration-300 text-left group
+              className={`focus-ring flex flex-col items-start gap-4 p-6 rounded-3xl border transition-all duration-300 text-left group
                 ${
                   isDisabled
-                    ? 'bg-surface-variant/10 border-white/5 text-white/20 cursor-not-allowed opacity-50'
+                    ? 'bg-surface-variant/10 border-border-subtle text-muted-foreground cursor-not-allowed opacity-50'
                     : isSelected
-                    ? 'bg-brand-teal/10 border-brand-teal/50 text-white shadow-[0_0_20px_rgba(0,191,166,0.1)]'
-                    : 'bg-surface-variant/30 border-white/5 text-white/60 hover:bg-white/5 hover:border-white/10 hover:text-white'
+                    ? 'bg-brand-teal/10 border-brand-teal/50 text-foreground shadow-glow'
+                    : 'bg-surface-variant/30 border-border-subtle text-muted-foreground hover:bg-foreground/5 hover:border-border-subtle hover:text-foreground'
                 }
               `}
               onClick={() => !isDisabled && setSelectedTrack(track.value)}
@@ -50,10 +50,10 @@ export const TrackSelector = ({
               <div
                 className={`p-3 rounded-2xl transition-colors ${
                   isDisabled
-                    ? 'bg-white/5 text-white/20'
+                    ? 'bg-foreground/5 text-muted-foreground'
                     : isSelected
                     ? 'bg-brand-teal text-surface-dark'
-                    : 'bg-white/5 text-white/40 group-hover:text-white'
+                    : 'bg-foreground/5 text-muted-foreground group-hover:text-foreground'
                 }`}
               >
                 <Icon size={24} />
@@ -65,12 +65,12 @@ export const TrackSelector = ({
                 </p>
               </div>
               <div
-                className={`mt-2 flex items-center gap-2 text-xs font-black uppercase tracking-widest ${
+                className={`mt-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest ${
                   isDisabled
-                    ? 'text-white/20'
+                    ? 'text-muted-foreground'
                     : isSelected
-                    ? 'text-brand-teal'
-                    : 'text-white/20 group-hover:text-white/40'
+                    ? 'text-brand-ink'
+                    : 'text-muted-foreground group-hover:text-foreground'
                 }`}
               >
                 {isDisabled

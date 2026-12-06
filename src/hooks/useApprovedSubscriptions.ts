@@ -105,6 +105,7 @@ export const useApprovedSubscriptions = ({
     if (course) {
       fetchApprovedData();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course, year]);
 
   return {
