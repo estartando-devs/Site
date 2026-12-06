@@ -7,10 +7,17 @@ export const SocialShareButtons = () => {
   return (
     <div className="flex gap-4 items-center">
       {socialLinks.map(({ title, href, iconProps, icon: Icon }) => (
-        <Link key={title} href={href} target="_blank" rel="noreferrer noopener">
+        <Link
+          key={title}
+          href={href}
+          target="_blank"
+          rel="noreferrer noopener"
+          aria-label={title}
+          className="focus-ring rounded-xl"
+        >
           <div
             title={title}
-            className="p-2 flex items-center justify-center rounded-lg bg-surface-variant/20 shadow-lg border border-white/5 hover:bg-surface-variant/40 transition-all"
+            className="p-2 flex items-center justify-center rounded-xl bg-surface-variant/20 border border-border-subtle hover:bg-surface-variant/40 transition-colors"
           >
             <Icon {...iconProps} />
           </div>

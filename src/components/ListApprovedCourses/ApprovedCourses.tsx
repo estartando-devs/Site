@@ -14,20 +14,23 @@ const colorMapping = {
   green_dark: {
     bg: 'bg-brand-teal/10',
     border: 'border-brand-teal/20',
-    text: 'text-brand-teal',
+    text: 'text-brand-ink',
     badge: 'bg-brand-teal',
+    iconBg: 'bg-brand-teal/20',
   },
   blue_dark: {
-    bg: 'bg-sky-400/10',
-    border: 'border-sky-400/20',
-    text: 'text-sky-400',
-    badge: 'bg-sky-400',
+    bg: 'bg-info/10',
+    border: 'border-info/20',
+    text: 'text-info',
+    badge: 'bg-info',
+    iconBg: 'bg-info/20',
   },
   purple: {
     bg: 'bg-brand-purple/10',
     border: 'border-brand-purple/20',
-    text: 'text-brand-purple',
+    text: 'text-brand-purple-ink',
     badge: 'bg-brand-purple',
+    iconBg: 'bg-brand-purple/20',
   },
 };
 
@@ -51,29 +54,25 @@ export const ApprovedCourses = ({
       initial={withAnimation ? { opacity: 0, y: 20 } : {}}
       whileInView={withAnimation ? { opacity: 1, y: 0 } : {}}
       viewport={{ once: true }}
-      className={`w-full group rounded-3xl border ${style.border} ${style.bg} backdrop-blur-xl transition-all duration-500 overflow-hidden mb-8 shadow-2xl hover:shadow-${approvedCourse.color}/10`}
+      className={`w-full group rounded-3xl border ${style.border} ${style.bg} backdrop-blur-xl transition-colors duration-300 overflow-hidden mb-8 shadow-card`}
     >
       {/* Header Info */}
       <div className="p-6 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-8">
         <div className="flex flex-col sm:flex-row items-start gap-4 md:gap-6">
           <div
-            className={`w-12 h-12 md:w-16 md:h-16 rounded-2xl ${style.badge}/20 border ${style.border} flex items-center justify-center shrink-0`}
+            className={`w-12 h-12 md:w-16 md:h-16 rounded-2xl ${style.iconBg} border ${style.border} flex items-center justify-center shrink-0`}
           >
             <Trophy className={`w-6 h-6 md:w-8 md:h-8 ${style.text}`} />
           </div>
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2 md:gap-3">
-              <span
-                className={`text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] ${style.text}`}
-              >
-                Aprovados 2026
-              </span>
-              <div className="hidden sm:block w-1.5 h-1.5 rounded-full bg-white/20" />
-              <div className="flex items-center gap-1.5 text-white/40 text-[10px] font-bold uppercase tracking-widest">
+              <span className={`eyebrow ${style.text}`}>Aprovados 2026</span>
+              <div className="hidden sm:block w-1.5 h-1.5 rounded-full bg-foreground/20" />
+              <div className="flex items-center gap-1.5 text-muted-foreground eyebrow">
                 <Users className="w-3 h-3" /> {approvedCourse.students.length}{' '}
               </div>
             </div>
-            <Typography className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white font-black tracking-tight">
+            <Typography variant="h3" className="text-foreground">
               {approvedCourse.course}
             </Typography>
           </div>
@@ -81,10 +80,10 @@ export const ApprovedCourses = ({
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`flex items-center justify-center gap-3 px-6 md:px-8 py-3 md:py-3.5 rounded-2xl font-black text-xs md:text-sm uppercase tracking-widest transition-all cursor-pointer ${
+          className={`flex items-center justify-center gap-3 px-6 md:px-8 py-3 md:py-3.5 rounded-xl font-bold text-xs md:text-sm uppercase tracking-widest transition-colors focus-ring ${
             isOpen
-              ? 'bg-white/10 text-white border border-white/10'
-              : `${style.badge} text-surface-dark shadow-lg`
+              ? 'bg-foreground/10 text-foreground border border-border-subtle'
+              : `${style.badge} text-surface-dark shadow-card`
           }`}
         >
           {isOpen ? (
@@ -105,18 +104,18 @@ export const ApprovedCourses = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="border-t border-white/5 bg-black/20"
+            className="border-t border-border-subtle bg-sunken"
           >
             <div className="p-8 md:p-10 space-y-8">
               {/* Search Bar */}
               <div className="relative group max-w-md">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 group-focus-within:text-brand-teal transition-colors" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-brand-ink transition-colors" />
                 <input
                   type="text"
                   placeholder="Buscar seu nome na lista..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full bg-surface-dark/40 border border-white/5 rounded-xl py-3 pl-11 pr-4 text-white text-sm focus:outline-none focus:border-brand-teal/50 transition-all placeholder:text-white/10"
+                  className="w-full bg-sunken border border-border-subtle rounded-xl py-3.5 pl-11 pr-4 text-foreground text-sm focus:outline-none focus:border-brand-teal/50 focus:ring-4 focus:ring-brand-teal/10 transition-all placeholder:text-muted-foreground"
                 />
               </div>
 
@@ -134,19 +133,19 @@ export const ApprovedCourses = ({
                       <div
                         className={`w-1.5 h-1.5 rounded-full ${style.badge} opacity-40 group-hover/name:opacity-100 transition-opacity`}
                       />
-                      <span className="text-white/70 font-medium text-sm md:text-base group-hover/name:text-white transition-colors">
+                      <span className="text-muted-foreground font-medium text-sm md:text-base group-hover/name:text-foreground transition-colors">
                         {name}
                       </span>
                     </motion.div>
                   ))
                 ) : (
                   <div className="col-span-full py-10 text-center space-y-2">
-                    <p className="text-white/20 font-bold uppercase tracking-widest text-xs">
+                    <p className="text-muted-foreground font-bold uppercase tracking-widest text-xs">
                       Nenhum nome encontrado
                     </p>
                     <button
                       onClick={() => setSearchTerm('')}
-                      className="text-brand-teal text-sm font-bold hover:underline"
+                      className="focus-ring rounded-sm text-brand-ink text-sm font-bold hover:underline"
                     >
                       Limpar busca
                     </button>

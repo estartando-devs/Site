@@ -1,114 +1,111 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, HeartHandshake } from 'lucide-react';
 import { motion } from 'motion/react';
-import Image from 'next/legacy/image';
-import Link from 'next/link';
-import { Logo } from '../Logo';
+import { ourResultsMock } from '../../mocks';
 import { Typography } from '../Typography';
+import { Badge, buttonClasses } from '../ui';
+import { HeroBackdrop } from './HeroBackdrop';
+
+const formatStat = (value: string) => {
+  const n = parseInt(value.replace(/\D/g, ''), 10);
+  return `${value.startsWith('+') ? '+' : ''}${n.toLocaleString('pt-BR')}`;
+};
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+});
 
 export const Header = () => (
-  <header className="relative flex items-center w-full min-h-screen overflow-hidden">
-    {/* Dynamic Background */}
-    <div className="absolute inset-0 z-0">
-      <Image
-        priority
-        alt="Banner mãos estartando devs"
-        title="Banner mãos estartando devs."
-        layout="fill"
-        objectFit="cover"
-        src="/images/header-bg.webp"
-        className="scale-105"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-surface-dark/80 via-surface-dark/60 to-surface-dark" />
+  <header className="relative w-full overflow-hidden">
+    <HeroBackdrop />
 
-      {/* Decorative Orbs */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-brand-teal/20 rounded-full blur-[120px] animate-pulse" />
-      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-brand-purple/20 rounded-full blur-[120px] animate-pulse delay-700" />
-    </div>
-
-    <section className="relative z-10 w-full max-w-desktop_fullhd mx-auto px-8 md:px-30 py-20 flex flex-col items-center md:items-start">
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="mb-8"
-      >
-        <Logo width={120} height={174} priority className="drop-shadow-2xl" />
-      </motion.div>
-
-      <div className="flex flex-col items-center md:items-start max-w-[800px] gap-6">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2, duration: 0.8 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-2"
-        >
-          <Sparkles className="w-4 h-4 text-white/70" />
-          <span className="text-xs font-bold text-white/70 uppercase tracking-widest">
-            Inscrições 2026 — Encerradas
-          </span>
+    <div className="relative z-10 max-w-6xl mx-auto px-6 pt-36 pb-16 md:pt-44 md:pb-20 flex flex-col min-h-[92vh] justify-between gap-16">
+      <div className="flex flex-col items-start gap-6 max-w-3xl">
+        <motion.div {...fadeUp(0)}>
+          <Badge variant="brand" className="px-3 py-1 backdrop-blur-md">
+            Projeto social · Cursos gratuitos
+          </Badge>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="space-y-4"
-        >
-          <Typography
-            variant="h1"
-            className="text-white text-5xl md:text-[5.5rem] leading-[1.1] font-black tracking-tighter text-center md:text-left drop-shadow-2xl"
-          >
-            Estartando{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-purple">
-              Devs
-            </span>
+        <motion.div {...fadeUp(0.1)}>
+          <Typography variant="h1" className="text-foreground">
+            Formação em tecnologia para{' '}
+            <span className="text-gradient-brand">transformar vidas</span>
           </Typography>
+        </motion.div>
 
+        <motion.div {...fadeUp(0.2)}>
           <Typography
-            weight="400"
-            className="text-xl md:text-2xl text-white/70 max-w-[600px] text-center md:text-left leading-relaxed font-sans"
+            variant="body1"
+            className="text-muted-foreground max-w-2xl"
           >
-            Acreditamos no poder da tecnologia como ferramenta de{' '}
-            <strong className="text-brand-teal font-bold">
+            O Estartando Devs prepara pessoas para o mercado de tecnologia com
+            aulas, mentoria e prática em projetos reais. Acreditamos na
+            tecnologia como ferramenta de{' '}
+            <strong className="text-foreground font-semibold">
               transformação social
             </strong>
+            .
           </Typography>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          className="mt-8 flex flex-col sm:flex-row items-center gap-6 w-full"
+          {...fadeUp(0.3)}
+          className="mt-2 flex flex-col sm:flex-row gap-3 w-full sm:w-auto"
         >
-          <Link
-            href="/inscricao"
-            className="group relative flex items-center justify-center gap-3 w-full sm:w-auto px-10 py-5 rounded-2xl bg-surface-variant/80 border border-white/10 text-white/70 font-display font-black text-xl hover:bg-surface-variant transition-all shadow-lg active:scale-95 overflow-hidden text-center"
-          >
-            Inscrições Encerradas
-            <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
-          </Link>
-
           <a
-            href="#what-we-teach"
-            className="flex items-center gap-2 text-white/60 hover:text-white font-bold tracking-wide uppercase text-sm transition-all"
+            href="#modalidades"
+            className={buttonClasses({
+              size: 'lg',
+              className: 'group w-full sm:w-auto',
+            })}
           >
-            Saiba mais sobre nós
+            Quero estudar
+            <ArrowRight
+              className="motion-safe:group-hover:translate-x-1 transition-transform"
+              aria-hidden="true"
+            />
+          </a>
+          <a
+            href="#apoie"
+            className={buttonClasses({
+              variant: 'outline',
+              size: 'lg',
+              className: 'w-full sm:w-auto backdrop-blur-md',
+            })}
+          >
+            <HeartHandshake aria-hidden="true" />
+            Quero apoiar
           </a>
         </motion.div>
       </div>
 
-      {/* Floating Scroll Indicator */}
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 opacity-30"
+      {/* Impacto */}
+      <motion.dl
+        id="resultado"
+        {...fadeUp(0.45)}
+        className="grid grid-cols-2 md:grid-cols-4 rounded-2xl border border-border-subtle glass-panel overflow-hidden"
       >
-        <span className="text-[10px] uppercase font-black tracking-widest">
-          Scroll
-        </span>
-        <div className="w-0.5 h-10 bg-gradient-to-b from-brand-teal to-transparent rounded-full" />
-      </motion.div>
-    </section>
+        {ourResultsMock.map((item, i) => (
+          <div
+            key={item.title}
+            className={[
+              'flex flex-col gap-1 p-6 md:p-8',
+              i % 2 === 1 ? 'border-l border-border-subtle' : '',
+              i >= 2 ? 'border-t md:border-t-0 border-border-subtle' : '',
+              i === 2 ? 'md:border-l' : '',
+            ].join(' ')}
+          >
+            <dt className="eyebrow text-muted-foreground order-2">
+              {item.title}
+            </dt>
+            <dd className="font-display font-bold text-3xl md:text-5xl tracking-tight text-foreground order-1">
+              {formatStat(item.value)}
+            </dd>
+          </div>
+        ))}
+      </motion.dl>
+    </div>
   </header>
 );

@@ -1,3 +1,6 @@
+import { AlertTriangle } from 'lucide-react';
+import { Button } from '../ui';
+
 type ErrorStateProps = {
   message?: string;
   onRetry?: () => void;
@@ -7,18 +10,20 @@ export const ErrorState = ({
   message = 'Ocorreu um erro ao carregar os dados',
   onRetry,
 }: ErrorStateProps) => (
-  <div className="flex flex-col justify-center items-center min-h-[50vh] text-center p-8 gap-4">
-    <div className="text-[3rem]">⚠️</div>
-    <p className="text-[1.2rem] text-orange-500 max-w-[500px] leading-relaxed">
+  <div
+    role="alert"
+    className="flex flex-col justify-center items-center min-h-[50vh] text-center p-8 gap-4"
+  >
+    <div className="flex size-16 items-center justify-center rounded-2xl border border-warning/20 bg-warning/10 text-warning">
+      <AlertTriangle className="size-8" aria-hidden="true" />
+    </div>
+    <p className="text-lg text-warning max-w-[500px] leading-relaxed">
       {message}
     </p>
     {onRetry && (
-      <button
-        onClick={onRetry}
-        className="mt-4 px-4 py-2 border-2 border-orange-500 text-orange-500 rounded-md hover:bg-orange-500/10 transition-all text-lg cursor-pointer"
-      >
+      <Button variant="outline" onClick={onRetry} className="mt-4">
         Tentar novamente
-      </button>
+      </Button>
     )}
   </div>
 );

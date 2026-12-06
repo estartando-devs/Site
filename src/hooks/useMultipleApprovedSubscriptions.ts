@@ -84,6 +84,7 @@ export const useMultipleApprovedSubscriptions = (
 
   useEffect(() => {
     fetchAllApprovedData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [year]);
 
   return {

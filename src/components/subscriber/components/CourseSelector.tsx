@@ -21,7 +21,7 @@ export const CourseSelector = ({
 }: Props) => {
   return (
     <div className="flex flex-col items-center gap-6">
-      <span className="text-base sm:text-lg font-semibold text-brand-teal/80 mb-2">
+      <span className="text-base sm:text-lg font-semibold text-brand-ink mb-2">
         Qual curso você quer fazer?
       </span>
       <div className="flex flex-col gap-4 w-full max-w-md justify-center">
@@ -31,11 +31,11 @@ export const CourseSelector = ({
             <button
               key={course.value}
               type="button"
-              className={`flex items-center justify-between gap-3 px-6 py-5 rounded-2xl border transition-all duration-300 w-full group
+              className={`focus-ring flex items-center justify-between gap-3 px-6 py-5 rounded-2xl border transition-all duration-300 w-full group
                 ${
                   isSelected
-                    ? 'bg-brand-teal/10 border-brand-teal/50 text-brand-teal shadow-[0_0_20px_rgba(0,191,166,0.1)]'
-                    : 'bg-surface-variant/30 border-white/5 text-white/60 hover:bg-white/5 hover:border-white/10 hover:text-white'
+                    ? 'bg-brand-teal/10 border-brand-teal/50 text-brand-ink shadow-glow'
+                    : 'bg-surface-variant/30 border-border-subtle text-muted-foreground hover:bg-foreground/5 hover:border-border-subtle hover:text-foreground'
                 }
               `}
               onClick={() =>
@@ -47,8 +47,8 @@ export const CourseSelector = ({
                 <div
                   className={`p-2 rounded-xl transition-colors ${
                     isSelected
-                      ? 'bg-brand-teal/20 text-brand-teal'
-                      : 'bg-white/5 text-white/40 group-hover:text-white'
+                      ? 'bg-brand-teal/20 text-brand-ink'
+                      : 'bg-foreground/5 text-muted-foreground group-hover:text-foreground'
                   }`}
                 >
                   {courseIcons[course.value]}
@@ -56,7 +56,7 @@ export const CourseSelector = ({
                 <span className="font-bold text-lg">{course.label}</span>
               </div>
               {isSelected && (
-                <div className="w-2 h-2 rounded-full bg-brand-teal shadow-[0_0_10px_rgba(0,191,166,0.8)]" />
+                <div className="w-2 h-2 rounded-full bg-brand-teal shadow-glow" />
               )}
             </button>
           );

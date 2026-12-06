@@ -2,13 +2,14 @@ import { motion } from 'motion/react';
 import Image from 'next/legacy/image';
 import Link from 'next/link';
 import { Typography } from '../Typography';
+import { buttonClasses } from '../ui';
 
 export const Subscribe = () => (
   <motion.section
-    initial={{ opacity: 0, y: 20 }}
+    initial={{ opacity: 0, y: 16 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    className="w-full max-w-desktop_fullhd mx-auto px-8 md:px-30 py-20 flex flex-col md:flex-row items-center justify-center gap-12"
+    className="w-full max-w-6xl mx-auto px-6 py-24 md:py-32 flex flex-col md:flex-row items-center justify-center gap-12"
   >
     <div className="hidden lg:block">
       <Image
@@ -21,12 +22,15 @@ export const Subscribe = () => (
     </div>
 
     <div className="flex flex-col items-center justify-center gap-6 text-center">
-      <Typography variant="h2" className="text-[3rem] text-white">
+      <Typography variant="h2" className="text-foreground">
         Inscreva-se (Impulso)
       </Typography>
       <Link
         href="/inscricao"
-        className="w-full max-w-[242px] py-4 rounded-lg bg-brand-purple text-white font-bold text-lg shadow-lg shadow-brand-purple/20 hover:opacity-90 transition-all active:scale-[0.98] text-center"
+        className={buttonClasses({
+          size: 'lg',
+          className: 'w-full max-w-[242px]',
+        })}
       >
         Faça parte!
       </Link>

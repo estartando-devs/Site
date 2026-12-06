@@ -1,0 +1,178 @@
+/*
+ * Estartando Devs: tokens da identidade visual.
+ *
+ * FONTE UNICA. Este arquivo e copiado byte a byte para o Site
+ * (EstartandoDevs/Site/src/styles/tokens.css). Mudou aqui, copie la.
+ * Guia de uso: docs/brand.md.
+ *
+ * Nao contem @import de fontes (precisa ficar no topo do CSS de entrada).
+ * Fontes esperadas: Ubuntu (display), Open Sans (texto), Ubuntu Mono (codigo).
+ */
+
+@theme {
+  /* ---------- Marca (fixas nos dois modos) ---------- */
+  --color-brand-teal: #00bfa6;
+  --color-brand-teal-strong: #008f7a;
+  --color-brand-purple: #6c63ff;
+  --color-brand-purple-strong: #4f46e5;
+
+  /* Teal/roxo para TEXTO: escurecem no claro para manter contraste AA. */
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-purple-ink: var(--brand-purple-ink);
+
+  /* ---------- Superficies e texto (mudam com o modo) ---------- */
+  --color-surface-dark: var(--surface-dark); /* fundo da pagina */
+  --color-surface-container: var(--surface-container); /* cards, paineis */
+  --color-surface-variant: var(--surface-variant); /* controles, hover */
+  --color-surface-deep: #0b0c0c; /* telas escuras de proposito (login, hero) */
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border-subtle: var(--border-subtle);
+  --color-sunken: var(--sunken);
+
+  /* ---------- Semanticas (texto, icone, borda, fundo /10) ---------- */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  /* Fundo solido com texto branco (botao destrutivo etc.). */
+  --color-danger-solid: #dc2626;
+  --color-success-solid: #059669;
+
+  /* ---------- Tipografia ---------- */
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---------- Forma ---------- */
+  /* Convencao: controles rounded-xl, cards rounded-2xl, secoes/hero rounded-3xl, pills rounded-full. */
+  --shadow-glow: 0 12px 32px -12px color-mix(in srgb, var(--color-brand-teal) 55%, transparent);
+  --shadow-glow-purple: 0 12px 32px -12px
+    color-mix(in srgb, var(--color-brand-purple) 55%, transparent);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -12px rgb(0 0 0 / 0.25);
+
+  /* ---------- Movimento ---------- */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-shimmer: shimmer 2s infinite;
+  --animate-fade-up: fade-up 0.5s var(--ease-brand) both;
+
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Claro */
+:root {
+  --surface-dark: #f8fafc;
+  --surface-container: #ffffff;
+  --surface-variant: #f1f5f9;
+  --foreground: #0f172a;
+  --muted-foreground: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --sunken: rgba(15, 23, 42, 0.04);
+
+  --brand-ink: #00806f;
+  --brand-purple-ink: #4f46e5;
+
+  --success: #059669;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --info: #0284c7;
+
+  color-scheme: light;
+}
+
+/* Escuro (padrao dos apps; o Site e sempre escuro) */
+.dark {
+  --surface-dark: #121413;
+  --surface-container: #1e201f;
+  --surface-variant: #343534;
+  --foreground: #ffffff;
+  --muted-foreground: rgba(255, 255, 255, 0.6);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --sunken: rgba(0, 0, 0, 0.2);
+
+  --brand-ink: #00bfa6;
+  --brand-purple-ink: #8b85ff;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #38bdf8;
+
+  color-scheme: dark;
+}
+
+/* ---------- Utilitarios de marca ---------- */
+
+/* Rotulo pequeno acima de titulos ("SOBRE NOS", "INSCRICOES"). */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Degrade oficial: teal -> roxo. */
+@utility bg-gradient-brand {
+  background-image: linear-gradient(
+    120deg,
+    var(--color-brand-teal) 0%,
+    var(--color-brand-purple) 100%
+  );
+}
+
+@utility text-gradient-brand {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-brand-teal) 0%,
+    var(--color-brand-purple) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Painel translucido padrao (cards sobre fundo com imagem/orbs). */
+@utility glass-panel {
+  background-color: color-mix(in srgb, var(--color-surface-container) 60%, transparent);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--color-border-subtle);
+}
+
+@utility hover-lift {
+  transition-property: transform, box-shadow;
+  transition-duration: 300ms;
+  transition-timing-function: var(--ease-brand);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+/* Anel de foco padrao para elementos que nao sao componentes do DS. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-brand-teal);
+    outline-offset: 2px;
+  }
+}

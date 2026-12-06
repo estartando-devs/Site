@@ -2,6 +2,7 @@ import { Code2, MapPin, ShieldCheck } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { CourseKey } from '../../mocks';
+import { Button } from '../ui';
 import { useIdCardHandlers } from './idCardHandlers';
 
 export type IdCardProps = {
@@ -65,7 +66,9 @@ export const IdCard = ({
   },
 }: IdCardProps) => {
   const { imageSrc, courseKey, ref, handleDownloadImage } = useIdCardHandlers({
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     image: image as any,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     course: course as any,
   });
 
@@ -90,7 +93,7 @@ export const IdCard = ({
   const labelStyle = {
     display: 'block',
     fontSize: '11px',
-    fontWeight: 900,
+    fontWeight: 800,
     textTransform: 'uppercase' as const,
     letterSpacing: '0.2em',
     color: 'rgba(255, 255, 255, 0.4)',
@@ -150,7 +153,7 @@ export const IdCard = ({
                 <span
                   style={{
                     fontSize: '10px',
-                    fontWeight: 900,
+                    fontWeight: 800,
                     textTransform: 'uppercase',
                     letterSpacing: '0.2em',
                     color: 'rgba(255,255,255,0.8)',
@@ -168,7 +171,7 @@ export const IdCard = ({
                     margin: 0,
                     fontSize: '5.5rem',
                     lineHeight: '0.9',
-                    fontWeight: 900,
+                    fontWeight: 800,
                     letterSpacing: '-0.05em',
                   }}
                 >
@@ -230,7 +233,7 @@ export const IdCard = ({
                     style={{
                       margin: 0,
                       fontSize: '2.8rem',
-                      fontWeight: 900,
+                      fontWeight: 800,
                       textTransform: 'uppercase',
                       letterSpacing: '-0.02em',
                       lineHeight: '1',
@@ -332,7 +335,7 @@ export const IdCard = ({
                     backgroundColor: COLORS.teal,
                     color: COLORS.dark,
                     fontSize: '12px',
-                    fontWeight: 900,
+                    fontWeight: 800,
                     textTransform: 'uppercase',
                     letterSpacing: '0.1em',
                     boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
@@ -348,7 +351,7 @@ export const IdCard = ({
               <div
                 style={{
                   fontSize: '20px',
-                  fontWeight: 900,
+                  fontWeight: 800,
                   textTransform: 'uppercase',
                   letterSpacing: '0.3em',
                   color: COLORS.white,
@@ -375,19 +378,21 @@ export const IdCard = ({
 
       {/* Botões de Ação - Fora da área de captura */}
       <div className="flex flex-col sm:flex-row gap-6 mt-16 w-full justify-center px-4">
-        <button
+        <Button
+          variant="outline"
+          size="lg"
           onClick={() => back()}
-          className="w-full sm:w-[280px] py-4 rounded-2xl border-2 border-white/5 text-white/60 font-black text-sm uppercase tracking-[0.2em] hover:bg-white/5 hover:text-white hover:border-white/20 transition-all active:scale-95"
+          className="w-full sm:w-[280px] uppercase tracking-widest text-muted-foreground"
         >
           Voltar
-        </button>
-        <button
+        </Button>
+        <Button
+          size="lg"
           onClick={handleDownloadImage}
-          className="group relative w-full sm:w-[320px] py-4 rounded-2xl bg-white text-surface-dark font-black text-sm uppercase tracking-[0.2em] hover:shadow-[0_20px_40px_-10px_rgba(255,255,255,0.3)] transition-all active:scale-95 overflow-hidden"
+          className="w-full sm:w-[320px] uppercase tracking-widest"
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-[#00BFA6] to-[#6C63FF] opacity-0 group-hover:opacity-10 transition-opacity" />
           Baixar ID Card
-        </button>
+        </Button>
       </div>
     </div>
   );

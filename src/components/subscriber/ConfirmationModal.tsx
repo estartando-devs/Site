@@ -2,6 +2,7 @@ import React from 'react';
 
 import { CheckCircle2, Mail, MessageSquare, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { Button, buttonClasses } from '../ui';
 
 interface ConfirmationModalProps {
   open: boolean;
@@ -20,26 +21,29 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-surface-deep/70 backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="bg-surface-container border border-white/10 text-white rounded-3xl shadow-2xl max-w-md w-full p-8 relative z-10 overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            className="bg-surface-container border border-border-subtle text-foreground rounded-3xl shadow-card max-w-md w-full p-8 relative z-10 overflow-hidden"
           >
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-teal to-brand-purple" />
 
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 p-2 text-white/20 hover:text-white hover:bg-white/5 rounded-full transition-all"
+              aria-label="Fechar"
+              className="focus-ring absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground hover:bg-foreground/5 rounded-full transition-colors"
             >
               <X size={20} />
             </button>
 
             <div className="flex flex-col items-center text-center space-y-6">
-              <div className="w-20 h-20 rounded-2xl bg-brand-teal/10 flex items-center justify-center text-brand-teal border border-brand-teal/20 shadow-[0_0_30px_rgba(0,191,166,0.1)]">
+              <div className="w-20 h-20 rounded-2xl bg-brand-teal/10 flex items-center justify-center text-brand-ink border border-brand-teal/20 shadow-glow">
                 <CheckCircle2 className="w-10 h-10" />
               </div>
 
@@ -47,36 +51,36 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                 <h2 className="text-2xl font-bold font-display">
                   Inscrição Confirmada!
                 </h2>
-                <p className="text-white/60">
+                <p className="text-muted-foreground">
                   Recebemos seus dados com sucesso. Agora é só aguardar o
                   contato da nossa equipe.
                 </p>
               </div>
 
               <div className="w-full space-y-3">
-                <div className="flex items-center gap-4 p-4 bg-black/20 rounded-2xl border border-white/5">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-brand-purple">
+                <div className="flex items-center gap-4 p-4 bg-sunken rounded-2xl border border-border-subtle">
+                  <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center text-brand-purple-ink">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="text-left">
-                    <p className="text-xs font-bold text-white/40 uppercase tracking-widest">
+                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
                       E-mail de Confirmação
                     </p>
-                    <p className="text-sm text-white/80 font-medium">
+                    <p className="text-sm text-foreground/90 font-medium">
                       Verifique sua caixa de entrada e spam.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 p-4 bg-black/20 rounded-2xl border border-white/5">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-sky-400">
+                <div className="flex items-center gap-4 p-4 bg-sunken rounded-2xl border border-border-subtle">
+                  <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center text-info">
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div className="text-left">
-                    <p className="text-xs font-bold text-white/40 uppercase tracking-widest">
+                    <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
                       Canal no Discord
                     </p>
-                    <p className="text-sm text-white/80 font-medium">
+                    <p className="text-sm text-foreground/90 font-medium">
                       Fique por dentro das novidades.
                     </p>
                   </div>
@@ -88,16 +92,13 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                   href="https://discord.gg/dPwaMwWxRJ"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-brand-teal text-surface-dark font-bold py-3.5 rounded-xl transition-all hover:bg-brand-teal/90 flex items-center justify-center gap-2"
+                  className={buttonClasses({ className: 'w-full' })}
                 >
                   <MessageSquare size={18} /> Entrar no Discord
                 </a>
-                <button
-                  onClick={onClose}
-                  className="bg-white/5 text-white/60 font-bold py-3.5 rounded-xl hover:bg-white/10 hover:text-white transition-all"
-                >
+                <Button variant="secondary" onClick={onClose}>
                   Fechar
-                </button>
+                </Button>
               </div>
             </div>
           </motion.div>

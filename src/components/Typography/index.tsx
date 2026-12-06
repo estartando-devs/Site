@@ -1,4 +1,4 @@
-import { HTMLAttributes, PropsWithChildren } from 'react';
+import { ElementType, HTMLAttributes, PropsWithChildren } from 'react';
 
 type TypographyProps = {
   variant?: 'h1' | 'h2' | 'h3' | 'body1' | 'body2' | 'body3';
@@ -9,13 +9,20 @@ type TypographyProps = {
   as?: keyof JSX.IntrinsicElements;
 } & HTMLAttributes<HTMLHeadingElement>;
 
+/** Escala do guia (docs/brand.md): mobile -> desktop. */
 const variantMapping = {
-  h1: 'font-display text-[4rem] leading-[5.5rem] tracking-[0.2px]',
-  h2: 'font-display text-[2.25rem] leading-[2.6rem]',
-  h3: 'font-display text-[1.75rem] leading-[2rem]',
-  body1: 'font-sans text-[1.5rem] leading-[2rem]',
-  body2: 'font-sans text-[1.125rem] leading-[1.56rem]',
-  body3: 'font-sans text-[1rem] leading-[1.56rem]',
+  // Hero (so Site)
+  h1: 'font-display font-bold text-5xl md:text-7xl tracking-tight leading-[1.05]',
+  // Titulo de secao
+  h2: 'font-display font-bold text-3xl md:text-5xl tracking-tight leading-tight',
+  // Titulo de pagina
+  h3: 'font-display font-bold text-2xl md:text-3xl leading-snug',
+  // Texto de destaque
+  body1: 'font-sans text-lg md:text-xl leading-relaxed',
+  // Texto
+  body2: 'font-sans text-base leading-relaxed',
+  // Apoio
+  body3: 'font-sans text-sm leading-relaxed',
 };
 
 const tagMapping = {
@@ -39,7 +46,7 @@ export const Typography = ({
   style,
   ...props
 }: PropsWithChildren<TypographyProps>) => {
-  const Component = (as || tagMapping[variant] || 'p') as any;
+  const Component = (as || tagMapping[variant] || 'p') as ElementType;
 
   const combinedStyle = {
     color,
